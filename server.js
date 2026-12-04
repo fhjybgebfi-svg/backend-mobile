@@ -9,8 +9,6 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
 io.on('connection', (socket) => {
-    console.log('User connected:', socket.id);
-
     socket.on('join', (userId) => {
         socket.join(userId);
     });
@@ -19,12 +17,19 @@ io.on('connection', (socket) => {
         socket.to(data.partnerId).emit('receive-location', data);
     });
 
+    socket.on('send-battery', (data) => {
+        socket.to(data.partnerId).emit('receive-battery', data);
+    });
+
     socket.on('send-message', (data) => {
         socket.to(data.receiverId).emit('receive-message', data);
     });
+
+    socket.on('send-ping', (data) => {
+        socket.to(data.receiverId).emit('receive-ping', data);
+    });
 });
 
-// Railway ngasih port lewat process.env.PORT
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, '0.0.0.0', () => {
     console.log(`Server jalan di port ${PORT}`);
