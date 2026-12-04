@@ -63,5 +63,7 @@ io.on('connection', (socket) => {
     socket.on('send-note', (data) => { if (data.partnerId) socket.to(data.partnerId).emit('receive-note', data); });
 });
 
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, '0.0.0.0', () => console.log(`Server jalan di port ${PORT}`));
+const PORT = process.env.PORT || 8080;
+server.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server jalan di port ${PORT}`);
+});
